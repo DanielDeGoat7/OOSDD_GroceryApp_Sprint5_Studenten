@@ -6,17 +6,19 @@ namespace Grocery.Core.Models
     {
         [ObservableProperty]
         public int stock;
+        public int Price { get; set; }
         public DateOnly ShelfLife { get; set; }
-        public Product(int id, string name, int stock) : this(id, name, stock, default) { }
+        public Product(int id, string name, int stock, int price) : this(id, name, stock, price, default) { }
 
-        public Product(int id, string name, int stock, DateOnly shelfLife) : base(id, name) 
+        public Product(int id, string name, int stock, int price, DateOnly shelfLife) : base(id, name) 
         {
             Stock = stock;
+            Price = price;
             ShelfLife = shelfLife;
         }
         public override string? ToString()
         {
-            return $"{Name} - {Stock} op voorraad";
+            return $"{Name} - {Stock} op voorraad - ${Price}";
         }
     }
 }
